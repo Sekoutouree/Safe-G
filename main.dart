@@ -2,7 +2,7 @@
 class Dose {
   String substance;       // What was taken (GHB, GBL, etc.)
   double amount;          // How much was taken (e.g., 2.5 ml)
-  DateTime timestamp;     // When it was taken
+  late DateTime timestamp;     // When it was taken
 
   // This creates a new dose and sets the time to now
   Dose(this.substance, this.amount) {
