@@ -37,9 +37,8 @@ void main() {
     d.showInfo();
     print("-----");
   }
-}
 
- // Calculate time since the last dose
+  // Calculate time since the last dose
   if (doseHistory.isNotEmpty) {
     Dose lastDose = doseHistory.last;
     Duration timeSinceLast = DateTime.now().difference(lastDose.timestamp);
