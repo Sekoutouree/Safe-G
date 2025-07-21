@@ -1,15 +1,14 @@
 import 'dart:io'; // Needed for reading user input
 
-
 // This represents one dose entry
 class Dose {
-  String substance;       // What was taken (GHB, GBL, etc.)
-  double amount;          // How much was taken (e.g., 2.5 ml)
-  late DateTime timestamp;     // When it was taken
+  String substance; // What was taken (GHB, GBL, etc.)
+  double amount; // How much was taken (e.g., 2.5 ml)
+  late DateTime timestamp; // When it was taken
 
   // This creates a new dose and sets the time to now
   Dose(this.substance, this.amount) {
-    timestamp = DateTime.now();  // Marks the exact time of taking
+    timestamp = DateTime.now(); // Marks the exact time of taking
   }
 
   // This method shows all info about the dose
@@ -19,11 +18,6 @@ class Dose {
     print("Taken at: $timestamp");
   }
 }
-
-// void main() {
-  // Let's create a dose and see the result
-  // Dose myDose = Dose("GHB", 1.8);  // A test dose
-  // myDose.showInfo();               // Show what we just created }
 
 void logNewDose(List<Dose> doseHistory) {
   stdout.write("Enter substance (e.g., GHB): ");
@@ -42,7 +36,6 @@ void logNewDose(List<Dose> doseHistory) {
     print("⚠️ Invalid input. Try again.");
   }
 }
-
 
 void main() {
   // Empty list of doses
@@ -67,7 +60,6 @@ void main() {
     logNewDose(doseHistory);
   }
 
-
   // Calculate time since the last dose
   if (doseHistory.isNotEmpty) {
     Dose lastDose = doseHistory.last;
@@ -81,29 +73,35 @@ void main() {
     } else {
       print("✅ You're past the safe window to redose.");
     }
+    
+    // Summary of usage
+    double totalAmount = 0;
+    for (Dose d in doseHistory) {
+      totalAmount += d.amount;
+    }
+
+    print("\n📊 Summary:");
+    print("Total number of doses: ${doseHistory.length}");
+    print("Total amount taken: ${totalAmount.toStringAsFixed(2)} ml");
+
   }
-}
 
-// Simulate user input for a new dose
-print("Do you want to log a new dose? (yes/no)");
-String? answer = stdin.readLineSync();
+  // Simulate user input for a new dose
+  String answer = "yes"; // simulate user saying "yes"
 
-if (answer != null && answer.toLowerCase() == 'yes') {
-  print("Enter substance (e.g., GHB, GBL):");
-  String? substance = stdin.readLineSync();
+  if (answer != null && answer.toLowerCase() == 'yes') {
+    String substance = "GHB"; // example input
+    double amount = 2.0;
 
-  print("Enter amount (in ml):");
-  String? amountStr = stdin.readLineSync();
-  double? amount = double.tryParse(amountStr ?? "");
-
-  if (substance != null && amount != null) {
-    Dose newDose = Dose(substance, amount);
-    doseHistory.add(newDose);
-    print("✅ Dose logged successfully:");
-    newDose.showInfo();
+    if (substance != null && amount != null) {
+      Dose newDose = Dose(substance, amount);
+      doseHistory.add(newDose);
+      print("✅ Dose logged successfully:");
+      newDose.showInfo();
+    } else {
+      print("❌ Invalid input. Dose not logged.");
+    }
   } else {
-    print("❌ Invalid input. Dose not logged.");
+    print("Okay, no new dose logged.");
   }
-} else {
-  print("Okay, no new dose logged.");
 }
