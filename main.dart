@@ -83,3 +83,27 @@ void main() {
     }
   }
 }
+
+// Simulate user input for a new dose
+print("Do you want to log a new dose? (yes/no)");
+String? answer = stdin.readLineSync();
+
+if (answer != null && answer.toLowerCase() == 'yes') {
+  print("Enter substance (e.g., GHB, GBL):");
+  String? substance = stdin.readLineSync();
+
+  print("Enter amount (in ml):");
+  String? amountStr = stdin.readLineSync();
+  double? amount = double.tryParse(amountStr ?? "");
+
+  if (substance != null && amount != null) {
+    Dose newDose = Dose(substance, amount);
+    doseHistory.add(newDose);
+    print("✅ Dose logged successfully:");
+    newDose.showInfo();
+  } else {
+    print("❌ Invalid input. Dose not logged.");
+  }
+} else {
+  print("Okay, no new dose logged.");
+}
