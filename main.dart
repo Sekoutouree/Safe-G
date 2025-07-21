@@ -1,3 +1,6 @@
+import 'dart:io'; // Needed for reading user input
+
+
 // This represents one dose entry
 class Dose {
   String substance;       // What was taken (GHB, GBL, etc.)
@@ -22,6 +25,25 @@ class Dose {
   // Dose myDose = Dose("GHB", 1.8);  // A test dose
   // myDose.showInfo();               // Show what we just created }
 
+void logNewDose(List<Dose> doseHistory) {
+  stdout.write("Enter substance (e.g., GHB): ");
+  String? substance = stdin.readLineSync();
+
+  stdout.write("Enter amount in ml (e.g., 2.5): ");
+  String? amountStr = stdin.readLineSync();
+  double? amount = double.tryParse(amountStr ?? '');
+
+  if (substance != null && amount != null) {
+    Dose newDose = Dose(substance, amount);
+    doseHistory.add(newDose);
+    print("\n✅ New dose logged:");
+    newDose.showInfo();
+  } else {
+    print("⚠️ Invalid input. Try again.");
+  }
+}
+
+
 void main() {
   // Empty list of doses
   List<Dose> doseHistory = [];
@@ -37,6 +59,14 @@ void main() {
     d.showInfo();
     print("-----");
   }
+
+  print("\nWould you like to log a new dose? (y/n): ");
+  String? response = stdin.readLineSync();
+
+  if (response?.toLowerCase() == 'y') {
+    logNewDose(doseHistory);
+  }
+
 
   // Calculate time since the last dose
   if (doseHistory.isNotEmpty) {
