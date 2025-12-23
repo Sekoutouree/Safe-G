@@ -62,12 +62,15 @@ void main() {
     print("-----");
   }
 
+  /*
   print("\nWould you like to log a new dose? (y/n): ");
   String? response = stdin.readLineSync();
 
   if (response?.toLowerCase() == 'y') {
     logNewDose(doseHistory);
   }
+  
+  */
 
   // Calculate time since the last dose
   if (doseHistory.isNotEmpty) {
