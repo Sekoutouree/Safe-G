@@ -1,5 +1,7 @@
 import 'dart:io'; // Needed for reading user input
 
+const int SAFE_REDOSE_MINUTES = 70;
+
 // This represents one dose entry
 class Dose {
   String substance; // What was taken (GHB, GBL, etc.)
@@ -80,11 +82,14 @@ void main() {
     print("⏱ Time since last dose: ${timeSinceLast.inMinutes} minutes");
 
     // Show a warning if less than 120 minutes have passed
-    if (timeSinceLast.inMinutes < 70) {
-      print("⚠️ WARNING: It's too soon to redose! Wait longer.");
-    } else {
-      print("✅ You're past the safe window to redose.");
-    }
+  if (timeSinceLast.inMinutes < SAFE_REDOSE_MINUTES) {
+    int remaining =
+        SAFE_REDOSE_MINUTES - timeSinceLast.inMinutes;
+    print("⚠️ WARNING: Too soon to redose.");
+    print("⏳ Wait $remaining more minutes.");
+  } else {
+    print("✅ You're past the safe window to redose.");
+  }
     
     // Summary of usage
     double totalAmount = 0;
