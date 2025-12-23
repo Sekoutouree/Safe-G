@@ -37,6 +37,15 @@ void logNewDose(List<Dose> doseHistory) {
   }
 }
 
+void addDose(List<Dose> doseHistory, String substance, double amount) {
+  Dose newDose = Dose(substance, amount);
+  doseHistory.add(newDose);
+
+  print("✅ Dose logged:");
+  newDose.showInfo();
+}
+
+
 void main() {
   // Empty list of doses
   List<Dose> doseHistory = [];
